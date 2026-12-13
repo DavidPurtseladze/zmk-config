@@ -35,7 +35,19 @@ never match by label text. When it's time to write firmware config, use my board
 
 ---
 
-## 3. TRRS (half-to-half connector)
+## 3. TRRS (half-to-half connector) — REMOVED, no longer used
+
+> **Update 2026-12-13:** the TRRS jack has been removed. The halves talk over Bluetooth
+> (see §5), and the TRRS cable can't carry power to the right half anymore, so **each half
+> needs its own power**:
+> - **Right half (peripheral):** LiPo battery on the nice!nano's **B+ / B-** pads, with a
+>   slide power switch in series on B+. (Or its own USB cable.)
+> - **Left half (central):** battery + switch the same way for fully wireless use, or keep it
+>   plugged into the computer by USB.
+> - Desolder/insulate the old TRRS VCC/GND/data wires so nothing loose can short. If the old
+>   data wire shared pin 18 with a matrix column, leave only the column wire on it.
+>
+> The rest of this section is kept only as history.
 
 - A TRRS jack has 4 physical contacts: **Tip, Ring1, Ring2, Sleeve**. Each one is a separate
   wire straight through the cable (tip-to-tip, ring1-to-ring1, etc.) — unlike the reset switch,
@@ -99,6 +111,17 @@ ZMK actually offers a choice here, separate from the central-to-PC connection:
     board plugged into USB for power — gets a "wired-feeling," always-on keyboard without
     touching the experimental wired-split path.
 
+**Decided (2026-12-13): Bluetooth split, fully wireless, TRRS removed.** Firmware-wise this is
+ZMK's default for `nice_nano_v2` with `ZMK_SPLIT=y`, so the shield needs no wired-split
+devicetree. Config extras:
+- `config/dactyl_cygnus.conf`: `CONFIG_ZMK_SLEEP=y` (deep sleep after idle, saves battery).
+- `config/dactyl_cygnus_left.conf`: central fetches + reports the right half's battery level
+  (`CONFIG_ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING/_PROXY`).
+- If the halves ever stop finding each other: flash `settings_reset` to **both** halves, then
+  the normal left/right firmware, then power both on together.
+- `&bt BT_SEL n` / `BT_CLR` keys (media_layer) choose which computer the left half connects
+  to; they don't affect the half-to-half link.
+
 ---
 
 ## 6. Confirmed variant: 3x5 + 3 thumb (36 keys)
@@ -155,5 +178,6 @@ keymap/conf at `config/dactyl_cygnus*`, same pattern as `lily58`'s own files.
       no local toolchain needed).
 - [ ] Get the real wiring diagram (row/col pin assignments, diode direction) and replace the
       placeholder pins in `boards/shields/dactyl_cygnus/`.
-- [ ] Decide Bluetooth split vs wired split for the two halves.
+- [x] Decide Bluetooth split vs wired split for the two halves — Bluetooth, TRRS removed (§5).
+- [ ] Fit battery + power switch on the right half (and the left, for fully wireless) (§3).
 - [ ] Flash both halves once wiring is fully soldered and matrix-tested.

@@ -183,10 +183,11 @@
 // ctrl-shortcuts: Z X C V for undo/cut/copy/paste, plus redo). Right
 // hand: media transport + volume (row 1, bookended by volume like
 // control_layer's copy of the same controls), Bluetooth profile
-// select (row 2) -- kept even though this build is wired, since
-// nice_nano_v2 also has BLE and this makes it easy to pair with
-// another device later; drop it if you'd rather not carry the
-// option. Row 3: F-keys, moved here from control_layer.
+// select (row 2) -- the keyboard is wireless, so these pick which
+// paired computer/device the left (central) half talks to; BTCLR
+// forgets the pairing on the current profile. (They don't affect the
+// link between the two halves.) Row 3: F-keys, moved here from
+// control_layer.
 // -----------------------------------------------------------------
 // | HOME| END | INS | DEL | BSPC|   |VOL- |PREV | PLAY|NEXT |VOL+  |
 // |UNDO |CUT  |COPY |PASTE|REDO |   |BTCLR| BT1 | BT2 | BT3 | BT4  |
